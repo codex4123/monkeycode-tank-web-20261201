@@ -7,8 +7,8 @@ await cp("src", "dist/src", { recursive: true });
 const html = await readFile("dist/index.html", "utf8");
 const traceMarkers = [
   "f311a0c7-d5dc-4a55-ad7c-0b3b5c68926b",
-  "39b535cb-5eec-43d5-8004-19046e3ce69d",
-  "c514404f9a145b418236006987cb3269b60044ffba61eb981815aee02df7e372",
+  "fb21c06e-c79b-4474-979e-cbbb68af72ee",
+  "b632b979c1d9819358baf54e8278ae7eb141ee251b418fe907b8540df9d2c083",
 ];
 for (const marker of traceMarkers) {
   if (!html.includes(marker)) throw new Error(`Trace marker missing from build: ${marker}`);
