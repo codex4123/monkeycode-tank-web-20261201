@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="workflow-marker" content="f311a0c7-d5dc-4a55-ad7c-0b3b5c68926b" />
+    <title>钢铁前线 · 坦克大战</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #0b0e11;
+        color: #e6e6e6;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        gap: 12px;
+        padding: 24px;
+      }
+      h1 { font-size: 22px; margin: 0; letter-spacing: 2px; }
+      .hud {
+        display: flex;
+        gap: 32px;
+        font-size: 16px;
+        width: 640px;
+        max-width: 100%;
+        justify-content: space-between;
+      }
+      .hud strong { color: #27ae60; }
+      .stage { position: relative; }
+      canvas { border: 2px solid #2c333a; border-radius: 6px; display: block; }
+      #overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: rgba(0, 0, 0, 0.68);
+        border-radius: 6px;
+      }
+      #overlay.hidden { display: none; }
+      #overlay-text { font-size: 18px; }
+      button {
+        padding: 8px 20px;
+        font-size: 15px;
+        border-radius: 6px;
+        border: 1px solid #27ae60;
+        background: #16281d;
+        color: #27ae60;
+        cursor: pointer;
+      }
+      button:hover { background: #1d3527; }
+      .tip { font-size: 13px; color: #8892a0; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <h1>钢铁前线 · 坦克大战</h1>
+    <div class="hud">
+      <span>得分：<strong id="score">0</strong> / 500</span>
+      <span>生命：<strong id="hp">3</strong></span>
+    </div>
+    <div class="stage">
+      <canvas id="game" width="640" height="480"></canvas>
+      <div id="overlay">
+        <div id="overlay-text">按「开始游戏」或空格键开始</div>
+        <button id="restart">开始游戏</button>
+      </div>
+    </div>
+    <div class="tip">方向键移动 · 空格射击 · 击毁 5 辆敌方坦克获胜 · 生命归零失败</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
