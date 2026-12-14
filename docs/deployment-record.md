@@ -2,26 +2,30 @@
 
 - 阶段：部署（deployment）
 - Workflow：2149f4d7-497b-4c78-b77c-f90e9bb592b8
-- StageRun：1ec1c431-3aa7-4b1b-937d-bc6e5864eb41
-- ActivityRun：3f9a6cdc-29d9-4204-b319-3297e662c566
-- Activity ID：3f9a6cdc-29d9-4204-b319-3297e662c566
-- 输入清单 SHA-256：8bea3254f85bb90f5998b673b0ca69a332714405b4fb3b54d4bd1e3c498afd2f
+- StageRun：cf8f1c40-3301-4a29-86cb-1601d3d06410
+- ActivityRun：a712ed0c-86f3-44a5-97a9-c1ae776fda0c
+- Activity ID：a712ed0c-86f3-44a5-97a9-c1ae776fda0c
+- 输入清单 SHA-256：487c12b10ec1c48bf6a6ffa65c4199c73be04889272e6c103165495b692d89f9
 - 上游 release_candidate SHA-256：315ab2e8119b83d125a63c57f83c8987fba961174a4ecdf18537984b5a83b8dc
-- 上游 release_candidate Git commit：bcfe5e8ca07dae64c4cf7215d92306c0c666f556
+- 上游 release_candidate Git commit：26f88242ae9428300f204ff44ad61e2ef0025563
 - 本阶段工作分支：loop-20261209-71b821
 - 执行环境：Node.js v22.22.0
+
+## 0. 阶段说明
+
+本阶段为验收阶段打回（rewind）后的部署重执行。上游基线（release_candidate 315ab2e8 / deployment_record f92e46b1 / acceptance_report 88813606）均已核验对齐；本阶段在既有产物的基础上重新执行构建、健康检查与部署记录，并重建门禁核查证据。
 
 ## 1. 部署说明检索结果
 
 检索范围：仓库根目录及 docs/ 全量，匹配关键字 deploy / 部署 / pipeline / 流水线 / release，并检查常见 CI 配置（.github/、.gitlab-ci.yml、azure-pipelines.yml、Jenkinsfile）。
 
-结论：**未找到项目部署说明**。仓库内不含部署/发布文档、CI 流水线定义或部署脚本。唯一提及部署的文件为 docs/test-report.md（测试阶段产物，非部署说明）。
+结论：**未找到项目部署说明**。仓库内不含部署/发布文档、CI 流水线定义或部署脚本。唯一提及部署的文件为 docs/test-report.md 与 docs/deployment-record.md（阶段产物，非部署说明）。
 
 项目部署目标：无法从仓库确定，output.deployment_target 留空（不编造）。
 
 ## 2. 交付形态与容器化说明
 
-交付物为纯静态 SPA（Vite 构建产物 dist/，由静态文件即可服务），属于「纯静态资源/无需常驻运行时」情形，可豁免容器化强制要求。
+交付物为纯静态 SPA（Vite 构建产物 dist/，由静态文件即可服务），属于「纯静态资源/无需常驻运行时」情形，按容器化约束豁免条款 (2) 豁免。
 
 尽管如此，仓库已提供容器化方案作为可选交付路径：
 
@@ -51,12 +55,13 @@
 
 - HTTP 探测：GET http://localhost:4173/ 返回 **200**
 - workflow marker 命中：dist/index.html 含 `<meta name="workflow-marker" content="f311a0c7-d5dc-4a55-ad7c-0b3b5c68926b" />`
+- JS 资源探测：GET /assets/index-Cg3f5aJK.js 返回 **200**
 
 结论：部署产物可正常服务，健康检查通过。
 
 ## 5. 回滚句柄
 
-- 回滚基线 Git commit：bcfe5e8ca07dae64c4cf7215d92306c0c666f556（上游 release_candidate 对应提交，已 push 到 loop-20261209-71b821）
+- 回滚基线 Git commit：a4ea486a87d4c53820305dc3f3151b927f3edd1d（本阶段开始前的远程 HEAD，已 push 到 loop-20261209-71b821）
 - 回滚方式：将工作分支重置/回退到上述 commit 并重新构建发布，即可恢复至本阶段部署前状态。
 - 回滚产物 SHA-256：见第 3 节构建产物清单。
 
