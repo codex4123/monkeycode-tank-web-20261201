@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "scoreAchieved": 500,
+  "kills": 4,
+  "results": [
+    {
+      "name": "initial phase=ready",
+      "pass": true,
+      "detail": "phase=ready"
+    },
+    {
+      "name": "initial score=0",
+      "pass": true,
+      "detail": "score=0"
+    },
+    {
+      "name": "initial hp=3",
+      "pass": true,
+      "detail": "hp=3"
+    },
+    {
+      "name": "5 enemies",
+      "pass": true,
+      "detail": "enemies=5"
+    },
+    {
+      "name": "start -> playing",
+      "pass": true,
+      "detail": "phase=playing"
+    },
+    {
+      "name": "move left 3px",
+      "pass": true,
+      "detail": "x0=306 x1=303"
+    },
+    {
+      "name": "dir=left",
+      "pass": true,
+      "detail": "dir=left"
+    },
+    {
+      "name": "scoring occurred",
+      "pass": true,
+      "detail": "score=400 kills=4"
+    },
+    {
+      "name": "score is multiple of 100",
+      "pass": true,
+      "detail": "score=400"
+    },
+    {
+      "name": "win when score>=500",
+      "pass": true,
+      "detail": "phase=win score=500"
+    },
+    {
+      "name": "lose when hp<=0",
+      "pass": true,
+      "detail": "phase=lose hp=0"
+    }
+  ]
+}
