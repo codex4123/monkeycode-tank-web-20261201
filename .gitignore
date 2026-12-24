@@ -1,2 +1,3 @@
 node_modules/
 dist/
+acceptance-result.json
