@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="workflow-marker" content="109ac50c-792f-4fa5-8754-f8d2b977e77a" />
+    <title>坦克大战 · Tank Battle</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-container">
+        <canvas id="game-canvas" width="640" height="480"></canvas>
+        <div id="workflow-marker" style="display:none">109ac50c-792f-4fa5-8754-f8d2b977e77a</div>
+        <div id="overlay" class="overlay">
+          <div class="overlay-panel">
+            <h1 id="overlay-title">坦克大战</h1>
+            <p id="overlay-message">方向键移动 · 空格/J 发射 · Enter 开始</p>
+            <button id="overlay-button">开始游戏</button>
+          </div>
+        </div>
+      </div>
+      <div id="hud">
+        <span id="hud-enemies">敌方剩余: 0</span>
+        <span id="hud-score">得分: 0</span>
+        <span id="hud-life">生命: 1</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
