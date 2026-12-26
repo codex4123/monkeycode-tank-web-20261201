@@ -11,7 +11,11 @@ const results = {}
 const consoleErrors = []
 const pageErrors = []
 
-const browser = await chromium.launch({ args: ['--no-sandbox'] })
+const launchOpts = { args: ['--no-sandbox'] }
+if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE) {
+  launchOpts.executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
+}
+const browser = await chromium.launch(launchOpts)
 const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
 const page = await context.newPage()
 
