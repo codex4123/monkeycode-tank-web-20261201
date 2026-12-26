@@ -1,0 +1,238 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #101018;
+  color: #e8e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 8px;
+  padding: 6px;
+}
+
+#hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #9fe89f;
+  user-select: none;
+  max-width: 100%;
+}
+
+#hud-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.hud-btn {
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #e8e8f0;
+  background: #2a2a3a;
+  border: 1px solid #3a3a52;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.hud-btn:hover {
+  background: #3a3a52;
+}
+
+#game-container {
+  position: relative;
+  width: min(94vw, calc((100vh - 110px) * 4 / 3));
+  max-width: 960px;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border: 2px solid #2a2a3a;
+  border-radius: 6px;
+  box-shadow: 0 0 24px rgba(80, 120, 255, 0.15);
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 6, 14, 0.72);
+  transition: opacity 0.2s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-panel {
+  text-align: center;
+  padding: 24px 32px;
+  background: rgba(20, 22, 34, 0.92);
+  border: 1px solid #3a3a52;
+  border-radius: 10px;
+  max-width: 86%;
+}
+
+.overlay-panel h1 {
+  margin: 0 0 12px;
+  font-size: 26px;
+  color: #ffd24a;
+  letter-spacing: 2px;
+}
+
+.overlay-panel p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #b8b8cc;
+  line-height: 1.6;
+}
+
+.overlay-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#overlay-button,
+#overlay-secondary {
+  padding: 10px 24px;
+  font-size: 16px;
+  color: #101018;
+  background: #ffd24a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+#overlay-secondary {
+  background: #6a6a8a;
+  color: #fff;
+}
+
+#overlay-button.hidden,
+#overlay-secondary.hidden {
+  display: none;
+}
+
+#overlay-button:hover {
+  background: #ffe07a;
+  transform: translateY(-1px);
+}
+
+/* 触控控件：左下十字方向键组 + 右下圆形开火键 */
+#touch-mount {
+  width: 100%;
+  max-width: 960px;
+}
+
+.touch-controls {
+  display: none;
+  width: 100%;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 6px;
+  user-select: none;
+  touch-action: none;
+}
+
+.touch-controls.visible,
+body.touch-device .touch-controls {
+  display: flex;
+}
+
+.touch-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(3, 48px);
+  gap: 2px;
+}
+
+.touch-btn {
+  width: 48px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 18px;
+  color: #cfcfe0;
+  background: rgba(60, 60, 84, 0.85);
+  border: 1px solid #5a5a7a;
+  border-radius: 8px;
+  touch-action: none;
+}
+
+.touch-btn.up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.touch-btn.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.touch-btn.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.touch-btn.down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.touch-fire {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  font-size: 24px;
+  background: rgba(200, 70, 70, 0.85);
+  border: 1px solid #e85c5c;
+}
+
+@media (max-width: 560px) {
+  #hud {
+    font-size: 13px;
+    gap: 6px 12px;
+  }
+  .hud-btn {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+  #game-container {
+    width: min(96vw, calc((100vh - 96px) * 4 / 3));
+  }
+  .overlay-panel {
+    padding: 16px 18px;
+  }
+  .overlay-panel h1 {
+    font-size: 20px;
+  }
+  .touch-dpad {
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(3, 44px);
+  }
+}
