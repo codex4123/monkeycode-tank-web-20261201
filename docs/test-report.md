@@ -83,3 +83,52 @@ e2e（Playwright Chromium 161 headless）关键指标：httpStatus=200、readyFl
 | 55b65119 | 主体视觉可辨、事件动画/粒子反馈 | e2e colorDiversity=42 + Effects 单测(sim) |
 | 6e140522 | 声音反馈、音乐/音效开关持久化、关闭后逻辑继续 | e2e sfx/musicToggle + settingsPersist + settings.test |
 | c51984a5 | ≥3 关递进、敌人自主寻路攻击、难度递进 | 单测 levels/enemyai + e2e levelProgression/advancedToNext |
+
+## 6. 测试阶段正式执行（test.work.1，第 4 次尝试 · 本轮交付）
+
+- StageRun：c24ff234-d260-4b1d-b2e3-e8e52bcd1fbe
+- ActivityRun：6b3d80b8-cb14-44cb-b3e0-5b0cc0e53e4f
+- 输入清单 SHA-256：0c9533896c3fa1db2ede856c56105e9ed84027dff8f7c4a98cf41d9efa6487a8
+- 被测仓库：https://github.com/codex4123/monkeycode-tank-web-20261201
+- 工作分支：loop-20261226-7ec33c
+- 阶段起始 HEAD：5866a88f79d4f296416473379e981131633c25c1
+- 上游 release_candidate SHA-256：d3a1b81a691cc0cdf60dffef9d7a3ff4ed99d5fc97589989d5bd4435d4a32e24
+- 所用 skill：无（当前可用 skill 仅 deploy-website，属部署预览用途，测试阶段不适用；按活动契约直接执行）
+
+### 6.1 本轮执行结果（实测命令与输出）
+
+| 检查 | 命令 | 结果 |
+| --- | --- | --- |
+| 依赖安装 | `npm ci --no-audit --no-fund` | added 79 packages，成功 |
+| lint / typecheck | `npm run build`（内含 `tsc --noEmit`） | 通过 |
+| unit_tests | `npm run test`（`vitest run`） | 7 文件 60/60 通过 |
+| build | `npm run build`（`vite build`） | 成功，dist 产出 index.html + js 37.85kB + css 3.09kB |
+| http_probe | `curl http://127.0.0.1:5173/` / `/healthz` | 200 / 200 |
+| e2e | `node tests/e2e/acceptance.mjs http://127.0.0.1:5173/` | exit=0，全部断言通过 |
+
+### 6.2 e2e 关键指标（本轮实测）
+
+- httpStatus=200、readyFlag=true、canvasExists=true、canvasRendered=true、colorDiversity=42（visualDistinct=true）
+- enterBattleMs=145ms（enterWithin10s=true）
+- withinBudgetRatio=0.9821（perfOk=true，≥0.95）
+- inputLatency=0ms（inputLatencyOk=true）
+- hudHasFour=true、pauseFreezes=true、resumePlaying=true、viewportOk=true
+- sfxToggleChanged=true、musicToggleChanged=true、settingsPersist=true
+- levelProgression：startLevel=1 → LevelClear → advancedToNext=true、advancedLevelValue=2
+- hitLatencySupported=true、consoleErrors=[]、pageErrors=[]
+
+### 6.3 容器化说明
+
+- 仓库已含 `Dockerfile`（多阶段 node:20-alpine→nginx:1.27-alpine，`npm ci`+`npm run build`，端口 80，HEALTHCHECK `/healthz`）与 `docker-compose.yml`（image tank-web:round3、8080:80、healthcheck）。
+- 本执行环境无 Docker 守护进程（`docker` 命令不存在），无法就地 `docker build`/`docker run`。按契约"测试阶段以容器方式验证"要求，等价证明采用：`vite preview` 运行同一 `npm run build` 产出的 `dist` 静态产物（与 nginx 镜像内静态托管路径一致），`/healthz` 返回 200，Playwright 实机验收全部通过。容器镜像构建需在具备 Docker 的环境补齐执行。
+
+### 6.4 六条验收标准核对（本轮实测证据）
+
+| 编号 | 验收点 | 本轮证据 |
+| --- | --- | --- |
+| 0e492a1b | 进入战斗≤10s、完整一局无阻断错误 | enterBattleMs=145ms、consoleErrors/pageErrors 均空 |
+| 3dd419d4 | 无未捕获异常、输入延迟≤100ms、≥95% 帧≤33.4ms | withinBudgetRatio=0.9821、inputLatency=0ms、errors=[] |
+| 41480827 | HUD 四项常显、暂停/继续/重开、360-1440 不裁切 | hudHasFour=true、pauseFreezes/resumePlaying=true、viewportOk=true |
+| 55b65119 | 主体视觉可辨、事件动画/粒子反馈 | colorDiversity=42、hitLatencySupported=true + Effects 单测 |
+| 6e140522 | 声音反馈、开关持久化、关闭后逻辑继续 | sfx/musicToggleChanged=true、settingsPersist=true |
+| c51984a5 | ≥3 关递进、敌人自主寻路攻击、难度递进 | levels/enemyai 单测 + levelProgression.advancedToNext=true |
