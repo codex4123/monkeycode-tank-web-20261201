@@ -30,9 +30,6 @@ export const FIXED_DT = 1 / LOGIC_FPS
 
 export const BASE_SIZE = 40
 
-// 便捷再导出（levels 依赖本文件的常量，此处再导出不会形成循环求值）
-export { LEVELS, LEVEL_1, LEVEL_2, LEVEL_3, getLevel, type EnemyProfile, type LevelConfig } from './levels'
-
 export interface LevelWall {
   x: number
   y: number

@@ -2,13 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { World } from '../src/game/World'
 import { SpawnDirector } from '../src/game/SpawnDirector'
 import { EnemyTank, type Rng } from '../src/entities/EnemyTank'
-import type { EnemyProfile } from '../src/game/levels'
-import {
-  SPAWN_GRACE_MS,
-  BASE_REPAIR_COOLDOWN_MS,
-  FIXED_DT,
-  LEVEL_1
-} from '../src/game/config'
+import { LEVEL_1, type EnemyProfile } from '../src/game/levels'
+import { SPAWN_GRACE_MS, BASE_REPAIR_COOLDOWN_MS, FIXED_DT } from '../src/game/config'
 
 const idle = { direction: null, firing: false }
 
