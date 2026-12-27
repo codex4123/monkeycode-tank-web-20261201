@@ -12,7 +12,7 @@ function check(name, cond, detail) {
   results.push({ name, pass: !!cond, detail });
 }
 
-let s = G.createInitialState();
+const s = G.createInitialState();
 check('initial phase=ready', s.phase === 'ready', `phase=${s.phase}`);
 check('initial score=0', s.score === 0, `score=${s.score}`);
 check('initial hp=3', s.player.hp === 3, `hp=${s.player.hp}`);
@@ -62,7 +62,7 @@ if (lastEnemy) {
 check('win when score>=500', s.phase === 'win', `phase=${s.phase} score=${s.score}`);
 
 // Lose path
-let s2 = G.createInitialState();
+const s2 = G.createInitialState();
 G.start(s2);
 s2.player.hp = 1;
 s2.bullets.push({ id: 'eb', pos: { x: s2.player.pos.x + 14, y: s2.player.pos.y + 14 }, dir: 'up', owner: 'enemy' });
