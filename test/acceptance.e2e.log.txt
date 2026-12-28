@@ -1,0 +1,12 @@
+[PASS] C7 首屏分层与单位可区分 :: 画布内容占比=4.9% HUD可见=true 敌=4 画布=1280x720
+[PASS] C3 移动/开火响应并行与停止 :: 移动Δ=17.3 弹=2 停止保持=true
+[PASS] C4 击毁：移除+敌数-1+得分增 :: 用时=22ms 敌 1->0 分 0->100 特效=explosion
+[PASS] C5 命中/爆炸区分且爆炸>=200ms :: 命中反馈=hit 爆炸=explosion 爆炸持续=300ms
+[PASS] C6 敌方伤害->失败结算->停止操控 :: 生命 3->2->0 结算=defeat 可操控=false 遮罩=true 标题=失败：坦克被摧毁
+[PASS] C2 胜利/失败结算与重开恢复 :: 胜利=true 失败=true 重开hp=3 分=0 敌=4 弹=0 特效=0
+[PASS] C1 HUD 持续显示与100ms内同步 :: 初始={"life":"3","score":"0","enemy":"4"} 受伤后={"life":"2","score":"0","enemy":"4"} 击毁后={"life":"1","score":"100","enemy":"3"} 游戏态hp=1 分=100 敌=3
+
+CONSOLE_ERRORS: 1 Failed to load resource: the server responded with a status of 404 (Not Found)
+
+SUMMARY: 7/7 通过
+RESULT_JSON={"results":[{"id":"dd71a985","name":"C7 首屏分层与单位可区分","pass":true,"detail":"画布内容占比=4.9% HUD可见=true 敌=4 画布=1280x720"},{"id":"6321ae18","name":"C3 移动/开火响应并行与停止","pass":true,"detail":"移动Δ=17.3 弹=2 停止保持=true"},{"id":"9132c12f","name":"C4 击毁：移除+敌数-1+得分增","pass":true,"detail":"用时=22ms 敌 1->0 分 0->100 特效=explosion"},{"id":"9e5c7193","name":"C5 命中/爆炸区分且爆炸>=200ms","pass":true,"detail":"命中反馈=hit 爆炸=explosion 爆炸持续=300ms"},{"id":"ac3280c8","name":"C6 敌方伤害->失败结算->停止操控","pass":true,"detail":"生命 3->2->0 结算=defeat 可操控=false 遮罩=true 标题=失败：坦克被摧毁"},{"id":"5c210520","name":"C2 胜利/失败结算与重开恢复","pass":true,"detail":"胜利=true 失败=true 重开hp=3 分=0 敌=4 弹=0 特效=0"},{"id":"0f7cdf4f","name":"C1 HUD 持续显示与100ms内同步","pass":true,"detail":"初始={\"life\":\"3\",\"score\":\"0\",\"enemy\":\"4\"} 受伤后={\"life\":\"2\",\"score\":\"0\",\"enemy\":\"4\"} 击毁后={\"life\":\"1\",\"score\":\"100\",\"enemy\":\"3\"} 游戏态hp=1 分=100 敌=3"}],"consoleErrors":["Failed to load resource: the server responded with a status of 404 (Not Found)"],"passed":7,"total":7}
