@@ -1,0 +1,20 @@
+{
+  "name": "monkeycode-tank-web",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "description": "坦克大战第5轮迭代：击毁反馈与手感打磨",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

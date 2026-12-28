@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>坦克大战 · 第5轮迭代</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="hud" class="hud">
+        <div class="hud-item">生命：<span id="hud-life">3</span></div>
+        <div class="hud-item">得分：<span id="hud-score">0</span></div>
+        <div class="hud-item">敌方：<span id="hud-enemy">4</span></div>
+      </header>
+      <canvas id="game" width="1280" height="720"></canvas>
+      <footer class="controls">方向键 / WASD 移动 · 空格 / J 开火</footer>
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h1 id="overlay-title">结算</h1>
+          <button id="restart-btn" type="button">重新开始</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
