@@ -1,0 +1,11 @@
+services:
+  game:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tank-battle-round6:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>坦克大战 · 第6轮迭代</title>
+  </head>
+  <body data-workflow="c303e102-3641-4757-a4a6-9d35f0376c35">
+    <div class="app">
+      <div class="title-bar">
+        <h1>坦克大战</h1>
+        <span class="round-badge" id="round-badge">第 6 轮迭代</span>
+      </div>
+
+      <div class="help" id="help">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键：移动</span>
+        <span><kbd>空格</kbd>：射击</span>
+        <span><kbd>R</kbd> / 结算按钮：重新开始</span>
+      </div>
+
+      <div class="hud">
+        <span><span class="label">得分</span><span class="value" id="hud-score">0</span></span>
+        <span><span class="label">生命</span><span class="value" id="hud-lives">5</span></span>
+        <span><span class="label">剩余敌方</span><span class="value enemy" id="hud-enemies">3</span></span>
+        <span><span class="label">状态</span><span class="value" id="hud-state">战斗中</span></span>
+      </div>
+
+      <div class="stage">
+        <canvas id="game" width="800" height="600"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-text" id="overlay-text">胜利！</div>
+          <button id="restart-btn" type="button">重新开始</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
