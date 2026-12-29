@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="workflow-id" content="15ca0d12-ff63-4d59-9f4b-2ef2c23e6435" />
+    <meta name="stage-run-id" content="af65e5b7-c29d-4a71-9884-1aea8be0dfcc" />
+    <title>坦克大战 · Round 7</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud" id="hud">
+        <div class="hud-item"><span class="hud-label">得分</span><span class="hud-value" id="hud-score">0</span></div>
+        <div class="hud-item"><span class="hud-label">生命</span><span class="hud-value" id="hud-lives">5</span></div>
+        <div class="hud-item"><span class="hud-label">敌方剩余</span><span class="hud-value" id="hud-enemies">3</span></div>
+      </header>
+      <div class="stage">
+        <canvas id="game" width="960" height="640"></canvas>
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay-card">
+            <h1 class="overlay-title" id="overlay-title">失败</h1>
+            <p class="overlay-sub" id="overlay-sub">所有生命已耗尽</p>
+            <button class="overlay-btn" id="restart-btn" type="button">重新开始 (R)</button>
+          </div>
+        </div>
+      </div>
+      <footer class="hint">方向键 / WASD 移动 · 空格 / J 开火 · R 重新开始</footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
