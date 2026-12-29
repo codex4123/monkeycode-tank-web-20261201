@@ -39,12 +39,20 @@ export interface DebugApi {
   balance: typeof BALANCE
   wallCount: () => number
   restart: () => void
+  positions: () => {
+    player: { x: number; y: number; dir: string }
+    enemies: { x: number; y: number; dir: string; alive: boolean }[]
+  }
 }
 ;(window as unknown as { __tankDebug: DebugApi }).__tankDebug = {
   snapshot: () => game.snapshot(),
   balance: BALANCE,
   wallCount: () => game.level.walls.length,
   restart,
+  positions: () => ({
+    player: { x: game.player.x, y: game.player.y, dir: game.player.dir },
+    enemies: game.enemies.map((e) => ({ x: e.x, y: e.y, dir: e.dir, alive: e.alive })),
+  }),
 }
 
 let last = performance.now()
