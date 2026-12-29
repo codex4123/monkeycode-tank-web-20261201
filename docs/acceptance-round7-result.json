@@ -1,0 +1,86 @@
+{
+  "js": "index-BpJSTLW3.js",
+  "wallCount": 8,
+  "balance": {
+    "playerLives": 5,
+    "enemyCount": 3,
+    "enemyFirstFireDelayMs": 2000,
+    "playerInvincibleMs": 1200,
+    "enemyHp": 1,
+    "scorePerKill": 100
+  },
+  "initial": {
+    "snapshot": {
+      "score": 0,
+      "lives": 5,
+      "enemiesRemaining": 3,
+      "phase": "playing"
+    },
+    "hud": {
+      "score": "0",
+      "lives": "5",
+      "enemies": "3",
+      "overlayHidden": true,
+      "overlayTitle": "失败"
+    }
+  },
+  "renderCalls": {
+    "grad": 598,
+    "shadow": 104,
+    "fillRect": 2054,
+    "arc": 104
+  },
+  "ac4Kill": {
+    "snapshot": {
+      "score": 100,
+      "lives": 5,
+      "enemiesRemaining": 2,
+      "phase": "playing"
+    },
+    "hud": {
+      "score": "100",
+      "lives": "5",
+      "enemies": "2",
+      "overlayHidden": true,
+      "overlayTitle": "失败"
+    }
+  },
+  "ac4EnemyHit": {
+    "snapshot": {
+      "score": 0,
+      "lives": 4,
+      "enemiesRemaining": 3,
+      "phase": "playing"
+    },
+    "hud": {
+      "score": "0",
+      "lives": "4",
+      "enemies": "3",
+      "overlayHidden": true,
+      "overlayTitle": "失败"
+    }
+  },
+  "ac4Restart": {
+    "before": {
+      "score": 0,
+      "lives": 4,
+      "enemiesRemaining": 3,
+      "phase": "playing"
+    },
+    "after": {
+      "snapshot": {
+        "score": 0,
+        "lives": 5,
+        "enemiesRemaining": 3,
+        "phase": "playing"
+      },
+      "hud": {
+        "score": "0",
+        "lives": "5",
+        "enemies": "3",
+        "overlayHidden": true,
+        "overlayTitle": "失败"
+      }
+    }
+  }
+}
