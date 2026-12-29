@@ -2,47 +2,53 @@
 
 - 阶段：测试（test）
 - Workflow：2149f4d7-497b-4c78-b77c-f90e9bb592b8
-- StageRun：4df1b358-bcff-422e-a3f6-dbf555c3d6f6
-- ActivityRun：93f3b4ae-0993-422e-8694-1dc6b53babc1
-- 输入清单 SHA-256：e7fc42dc577cc85ef1dbc3095736640b3a91da85842718f4288dd150c06b19c3
-- 上游 release_candidate SHA-256：8b47b62751bbf32b383c108a868bf08b39de56da2c5dc0f1240356aa60c8965b
-- 上游 release_candidate Git commit：256b930621c98ee2e4e7f1d1ee564c42c573e261
+- StageRun：1a6629d7-04cc-4d64-b20b-40ea71962878
+- ActivityRun：0a4051d1-43fd-485e-a2d3-4919737246cc
+- Activity ID：0a4051d1-43fd-485e-a2d3-4919737246cc
+- 输入清单 SHA-256：345d588ec59e3305276e1f987edbf2f22f3458c133da20ed35889122f3eeb5b3
+- 上游 release_candidate SHA-256：1935264545bb8c26aed55cb59a31e79b9fda245a1849d1b13a671482aeabc2c3
+- 上游 release_candidate Git commit：4977ac69247ed3f5a0a81d0917797144f27ca948
+- 打回基线（rewind_of_artifact_sha256）：bc71887867410a70862ca32efe3884f5bf81b90c17055eb0abf391956113cb2f, 315ab2e8119b83d125a63c57f83c8987fba961174a4ecdf18537984b5a83b8dc, 688d934d7c40d6961357748cf33de264ebee097baa1d368b5246dd1a827f2db6
 - 本阶段工作分支：loop-20261209-71b821
-- 执行环境：Node.js v22.22.0，npm ci 安装 151 个依赖包
+- 执行环境：Node.js v22.22.0，npm ci 安装依赖（151 个包）
+- 本阶段所用 skill：无（execution_profile 未注入 skill，按活动契约直接执行）
 
 ## 1. 测试范围
 
-对开发阶段冻结产物（release_candidate，构建产物 dist/）进行测试阶段验证：
+对开发阶段冻结产物（release_candidate，SHA-256 19352645...，构建产物 dist/）进行测试阶段验证：
 
 1. 制品身份核验（artifact_identity_verified）
 2. 单元测试套件执行（test_suite_passed）
 3. lint / typecheck / 生产构建
-4. 容器化交付证据核查
-5. 运行态 HTTP 探测（预览服务 + workflow marker）
+4. 运行态 HTTP 探测（预览服务 + workflow marker）
+5. 容器化交付证据核查
 
-## 2. 制品身份核验
+## 2. 制品身份核验（artifact_identity_verified）
 
-将上游 release_candidate（gzip 压缩包，byte_size=7777）解包后与当前源码重新构建的 `dist/` 逐字节比对：
+从基线下载上游 release_candidate（gzip 压缩包），实测 SHA-256 = 1935264545bb8c26aed55cb59a31e79b9fda245a1849d1b13a671482aeabc2c3，与基线声明一致；字节大小 7779。
+
+解包后与当前分支源码重新构建的 `dist/` 逐字节比对（`diff -r` 无差异）：
 
 | 文件 | 上游 release_candidate SHA-256 | 当前构建 SHA-256 | 结果 |
 | --- | --- | --- | --- |
+| index.html | e635c118676891028b090529322fe1fb4bc1dc165bc325ab958560ab0821a6d1 | e635c118676891028b090529322fe1fb4bc1dc165bc325ab958560ab0821a6d1 | 一致 |
 | assets/index-Cg3f5aJK.js | 62759c269ed0eacb2aaa9401392421a0bf164624d008fa1b44a19eeccb775ad9 | 62759c269ed0eacb2aaa9401392421a0bf164624d008fa1b44a19eeccb775ad9 | 一致 |
 | index.html workflow-marker | f311a0c7-d5dc-4a55-ad7c-0b3b5c68926b | f311a0c7-d5dc-4a55-ad7c-0b3b5c68926b | 一致 |
 
-结论：release_candidate 可由当前工作分支源码确定性复现，制品身份核验通过。上游载包实测 SHA-256 与基线声明一致（8b47b627...c8965b）。
+结论：release_candidate 可由当前工作分支源码确定性复现，制品身份核验通过。
 
-## 3. 测试套件执行结果
+## 3. 测试套件执行结果（test_suite_passed）
 
 命令：`npm run test`（vitest run）
 
 ```
  RUN  v2.1.9 /workspace
 
- ✓ tests/engine.test.ts (16 tests) 18ms
+ ✓ tests/engine.test.ts (16 tests) 15ms
 
  Test Files  1 passed (1)
       Tests  16 passed (16)
-   Duration  446ms
+   Duration  407ms
 ```
 
 覆盖点：初始状态、状态机迁移（ready→playing）、边界截断（上/左）、ready 态输入屏蔽、射击/击杀得分、胜负判定等对局引擎核心逻辑。16 例全部通过，0 失败。
@@ -51,13 +57,13 @@
 
 | 检查 | 命令 | 结果 |
 | --- | --- | --- |
-| Lint | `npm run lint`（eslint .） | 通过，无告警 |
-| Typecheck | `npm run typecheck`（tsc --noEmit） | 通过，无错误 |
-| Build | `npm run build`（tsc -b && vite build） | 通过，产物 dist/ 生成成功 |
+| Lint | `npm run lint`（eslint .） | 通过，退出码 0，无告警 |
+| Typecheck | `npm run typecheck`（tsc --noEmit） | 通过，退出码 0 |
+| Build | `npm run build`（tsc -b && vite build） | 通过，退出码 0，产物 dist/ 生成成功 |
 
 构建产物：
-- dist/index.html 2.33 kB
-- dist/assets/index-Cg3f5aJK.js 4.63 kB（gzip 2.08 kB，含 sourcemap）
+- dist/index.html 2.33 kB（gzip 1.14 kB），SHA-256 e635c118676891028b090529322fe1fb4bc1dc165bc325ab958560ab0821a6d1
+- dist/assets/index-Cg3f5aJK.js 4.63 kB（gzip 2.08 kB），SHA-256 62759c269ed0eacb2aaa9401392421a0bf164624d008fa1b44a19eeccb775ad9
 
 ## 5. 容器化交付证据
 
@@ -66,7 +72,9 @@
 - 编排文件仓库路径：`/workspace/docker-compose.yml`（服务 tank-web，映射 8080:8080，healthcheck 调 /healthz）
 - Nginx 配置仓库路径：`/workspace/nginx.conf`（监听 8080，/healthz 返回 200 "ok"）
 
-容器构建/运行证据限制说明（豁免理由）：本执行环境未安装 Docker 守护进程（`docker` 命令不存在，`docker info` 不可用），本次无法实际执行 `docker build` 与容器运行。此为环境限制而非交付物豁免意图，容器镜像可构建性依据为：Dockerfile 采用官方镜像 + `npm ci` 标准流程，构建步骤与已验证通过的本机构建（tsc -b && vite build）一致；容器运行态以 nginx 托管同一份 dist 产物，与本地预览服务托管内容一致。容器化实测验证留待具备 Docker 的测试/部署阶段补全。
+容器化豁免声明：交付物为纯静态 SPA（Vite 构建产物 dist/，静态文件即可服务），按容器化约束豁免条款 (2)「纯静态资源或无需常驻运行时」豁免。豁免理由显式记录于本报告与部署记录。
+
+环境限制补充：本执行环境未安装 Docker 守护进程（`docker` 命令不存在），无法实际执行 `docker build` 与容器运行。容器镜像可构建性依据为：Dockerfile 采用官方镜像 + `npm ci` 标准流程，构建步骤与已验证通过的本机构建（tsc -b && vite build）一致；容器运行态以 nginx 托管同一份 dist 产物，与本地预览服务托管内容一致。容器化实测验证留待具备 Docker 的部署阶段补全。
 
 ## 6. 运行态 HTTP 探测
 
@@ -80,7 +88,7 @@
 
 ## 7. 结论
 
-- artifact_identity_verified：通过（release_candidate 可确定性复现，载包 SHA-256 与基线一致）
+- artifact_identity_verified：通过（release_candidate 实测 SHA-256 与基线一致，且可由当前分支源码确定性复现）
 - test_suite_passed：通过（16/16 单测 + lint + typecheck + build 全绿）
-- 未发现缺陷，本阶段无需生成新 release_candidate，沿用上游 256b930621c98ee2e4e7f1d1ee564c42c573e261 产物。
-- 遗留风险：Docker 守护进程缺失，容器化实测未在本环境执行（见第 5 节豁免说明）。
+- 未发现缺陷，本阶段无需修改代码；沿用上游 release_candidate（SHA-256 19352645...，commit 4977ac6），与远程 HEAD 一致。
+- 遗留风险：Docker 守护进程缺失，容器化实测未在本环境执行；交付物为纯静态资源，按豁免条款 (2) 豁免。
